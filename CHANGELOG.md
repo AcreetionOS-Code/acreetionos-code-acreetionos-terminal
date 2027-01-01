@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Notable changes to the `acreetionos-terminal_terminal` crate are documented in its
 [CHANGELOG](./acreetionos-terminal_terminal/CHANGELOG.md).
 
+## Unreleased
+
+### Added
+
+- GTK4 frontend: MATE Terminal-style feature set — copy/paste (`Ctrl+Shift+C`/`V`, Insert variants, primary selection, right-click context menu, bracketed paste), mouse and keyboard selection, tab bar with close/new controls and OSC title updates, full menu bar (File/Edit/View/Tabs/Terminal/Help) with accelerators, scrollback via wheel/scrollbar/Shift+Page keys, search bar, zoom, fullscreen, set title, reset, and reset-and-clear
+- GTK4 frontend: keyboard encoding for UTF-8 text, Ctrl/Alt combinations, modified cursor and function keys, and application cursor mode
+
+### Fixed
+
+- GTK4 frontend: terminal now redraws on PTY output, resizes the grid and PTY with the widget, and renders the cursor and selection highlight
+- Renderer: reset the cached texture binding per draw so the shared GTK GL context cannot desync the glyph atlas (fixed garbled glyphs after window resize)
+
 ## 0.17.0
 
 ### Packaging

@@ -82,3 +82,43 @@ that.
 AcreetionOS Terminal supports running multiple terminal emulators from the same AcreetionOS Terminal
 instance. New windows can be created either by using the `CreateNewWindow`
 keybinding action, or by executing the `acreetionos-terminal msg create-window` subcommand.
+
+## Copy and Paste
+
+Copy/paste works in both frontends with the usual terminal shortcuts:
+
+- <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>c</kbd> or <kbd>Ctrl</kbd> <kbd>Insert</kbd> copies the selection to the clipboard.
+- <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>v</kbd> or <kbd>Shift</kbd> <kbd>Insert</kbd> pastes the clipboard into the terminal.
+- Middle-click pastes the primary selection (`Ctrl+Shift+C` copies to both when `selection.save_to_clipboard` is enabled).
+- <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>a</kbd> selects the entire scrollback buffer.
+- Dragging selects text, double-clicking selects a word, triple-clicking selects a line, and <kbd>Ctrl</kbd>-dragging selects a block.
+- The right-click context menu offers Copy, Paste, and Select All.
+
+Bracketed paste is honoured when the application enables it, and pasted text strips ESC and
+<kbd>Ctrl</kbd> <kbd>c</kbd> in that mode so it cannot end the paste early.
+
+## Tabs, Menus, and Zoom (GTK4 frontend)
+
+The GTK4 frontend mirrors MATE Terminal's menu-driven workflow. The menu bar has File, Edit,
+View, Tabs, Terminal, and Help, with the following default shortcuts:
+
+| Action | Shortcut |
+| --- | --- |
+| New Window | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>n</kbd> |
+| New Tab | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>t</kbd> |
+| Close Tab | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>w</kbd> |
+| Close Window | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>q</kbd> |
+| Copy / Paste | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>c</kbd> / <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>v</kbd> |
+| Select All | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>a</kbd> |
+| Find | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>f</kbd> |
+| Find Next / Previous | <kbd>F3</kbd> / <kbd>Shift</kbd> <kbd>F3</kbd> |
+| Zoom In / Out / Normal Size | <kbd>Ctrl</kbd> <kbd>+</kbd> / <kbd>Ctrl</kbd> <kbd>-</kbd> / <kbd>Ctrl</kbd> <kbd>0</kbd> |
+| Fullscreen | <kbd>F11</kbd> |
+| Next / Previous Tab | <kbd>Ctrl</kbd> <kbd>Page Down</kbd> / <kbd>Ctrl</kbd> <kbd>Page Up</kbd> |
+| Scroll Page Up / Down | <kbd>Shift</kbd> <kbd>Page Up</kbd> / <kbd>Shift</kbd> <kbd>Page Down</kbd> |
+
+Tabs show the shell title (OSC 0/2), close when the shell exits, and the last tab closes the
+window. Terminal → Set Title changes the visible tab/window title, Terminal → Reset resets the
+emulator state, and Terminal → Reset and Clear adds clearing the screen and scrollback. The
+find bar highlights the current match and scrolls it into view; <kbd>Escape</kbd> closes it and
+returns focus to the terminal.

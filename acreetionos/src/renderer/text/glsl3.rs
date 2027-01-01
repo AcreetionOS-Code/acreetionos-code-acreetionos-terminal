@@ -162,6 +162,13 @@ impl<'a> TextRenderer<'a> for Glsl3Renderer {
             gl::BindBuffer(gl::ELEMENT_ARRAY_BUFFER, self.ebo);
             gl::BindBuffer(gl::ARRAY_BUFFER, self.vbo_instance);
             gl::ActiveTexture(gl::TEXTURE0);
+
+            // Why reset the cached binding: the GtkGLArea context is shared
+            // with GTK's own GL renderer, which can bind a different texture
+            // on unit 0 between frames. Trusting the cached id after that
+            // samples the wrong texture (glyphs turn into solid blocks),
+            // which is exactly what happened after a window resize.
+            self.active_tex = 0;
         }
 
         let res = func(RenderApi {

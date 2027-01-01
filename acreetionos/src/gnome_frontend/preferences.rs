@@ -29,6 +29,11 @@ impl PreferencesDialog {
         self.window.present();
     }
 
+    pub fn set_transient_for(&self, parent: &impl IsA<gtk4::Window>) {
+        self.window.set_transient_for(Some(parent));
+        self.window.set_modal(true);
+    }
+
     fn create_appearance_page() -> PreferencesPage {
         let page = PreferencesPage::new();
         page.set_title("Appearance");
