@@ -14,6 +14,8 @@ AcreetionOS Terminal is designed to be fast, lightweight, and responsive. It com
 - TOML-based configuration
 - Vi-mode cursor movement
 - Scrollback buffer
+- Copy and paste (clipboard, primary selection, context menu, bracketed paste)
+- Tabs, menus, search, zoom, and profiles matching MATE Terminal's workflow
 - Customizable color schemes
 - Font ligatures support
 - True color support

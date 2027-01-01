@@ -187,6 +187,10 @@ impl<'a> TextRenderer<'a> for Gles2Renderer {
             gl::BindBuffer(gl::ELEMENT_ARRAY_BUFFER, self.ebo);
             gl::BindBuffer(gl::ARRAY_BUFFER, self.vbo);
             gl::ActiveTexture(gl::TEXTURE0);
+
+            // See glsl3.rs: GTK's renderer shares the context and can rebind
+            // texture unit 0 between frames, so the cached binding is reset.
+            self.active_tex = 0;
         }
 
         let res = func(RenderApi {

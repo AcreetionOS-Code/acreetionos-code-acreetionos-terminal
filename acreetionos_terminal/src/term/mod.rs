@@ -2271,6 +2271,28 @@ impl<T: EventListener> Handler for Term<T> {
     }
 }
 
+impl<T: EventListener> Term<T> {
+    /// Reset the terminal state, as the "Terminal → Reset" menu action does.
+    ///
+    /// Why public: the GTK4 frontend needs the same reset the escape parser
+    /// performs on RIS, without writing an escape the shell would read as
+    /// input instead of the emulator acting on it.
+    pub fn reset_terminal(&mut self) {
+        self.reset_state();
+    }
+
+    /// Clear the visible screen and the scrollback buffer, then reset state.
+    ///
+    /// Why public: "Reset and Clear" is a frontend-level menu action, and the
+    /// underlying clear/scrollback helpers are private parser handlers.
+    pub fn reset_terminal_and_clear(&mut self) {
+        self.reset_state();
+        self.clear_screen(ansi::ClearMode::All);
+        self.grid.clear_history();
+        self.grid.scroll_display(Scroll::Bottom);
+    }
+}
+
 /// The state of the [`Mode`] and [`PrivateMode`].
 #[repr(u8)]
 #[derive(Debug, Clone, Copy)]
